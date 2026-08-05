@@ -1,16 +1,19 @@
 version: '3.9'
 services:
   app:
-    build: .
-    command: npm run start:dev
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    command: sh -c "npx prisma db push && npm run seed && npm run start:dev"
     working_dir: /usr/src/app
     volumes:
       - .:/usr/src/app
+      - /usr/src/app/node_modules
     env_file: .env
     environment:
       - RABBITMQ_URL=${RABBITMQ_URL}
       - NODE_ENV=${NODE_ENV}
-      - DATABASE_URL=${DATABASE_URL}
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/testdb?schema=public
       - SMTP_HOST=${SMTP_HOST}
       - SMTP_PORT=${SMTP_PORT}
       - SMTP_SECURE=${SMTP_SECURE}

@@ -1,9 +1,19 @@
-import { Module } from '@nestjs/common';
-import { EmailModule } from '@modules/email/email.module';
-import { ProductModule } from '@modules/product/product.module';
-// import { KafkaModule } from './libs/kafka/kafka.module';
+import { Module } from "@nestjs/common";
+import { EmailModule } from "@modules/email/email.module";
+import { ProductsModule } from "@modules/products/products.module";
+import { OrdersModule } from "@modules/orders/orders.module";
+import { UserModule } from "@modules/user/user.module";
+import { KafkaModule } from "@modules/kafka/kafka.module";
+import { RabbitmqModule } from "@modules/rabbitmq/rabbitmq.module";
 
 @Module({
-  imports: [/* KafkaModule, */ EmailModule, ProductModule],
+  imports: [
+    RabbitmqModule,
+    KafkaModule,
+    UserModule,
+    ProductsModule,
+    OrdersModule,
+    EmailModule,
+  ],
 })
 export class AppModule {}

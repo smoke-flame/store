@@ -1,78 +1,299 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marketplace</title>
-  <style>
-    body { font-family: Inter, Arial, sans-serif; margin: 0; background: #f4f6f8; color: #111; }
-    header { background: #0f172a; color: #fff; padding: 24px; text-align: center; }
-    main { max-width: 1200px; margin: 0 auto; padding: 24px; }
-    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .product-card { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 34px rgba(15,23,42,.08); display: flex; flex-direction: column; }
-    .product-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-    .product-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
-    .product-title { margin: 0 0 10px; font-size: 1.15rem; }
-    .product-description { margin: 0 0 16px; color: #475569; flex: 1; }
-    .product-price { font-weight: 700; margin-bottom: 16px; }
-    .actions { display: flex; justify-content: space-between; gap: 12px; }
-    button { border: none; border-radius: 10px; background: #2563eb; color: #fff; padding: 12px 16px; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
-    button:hover { transform: translateY(-1px); box-shadow: 0 10px 20px rgba(37,99,235,.2); }
-    button:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; }
-    .cart-panel { background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 12px 34px rgba(15,23,42,.08); margin-top: 24px; }
-    .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .cart-items { list-style: none; margin: 0; padding: 0; }
-    .cart-item { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #e2e8f0; }
-    .cart-item:last-child { border-bottom: none; }
-    .message-box { margin-top: 20px; padding: 18px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 14px; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Marketplace</h1>
-    <p>Browse products, add them to your cart, and complete a quick purchase.</p>
-  </header>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marketplace</title>
+    <style>
+      body {
+        font-family: Inter, Arial, sans-serif;
+        margin: 0;
+        background: #f4f6f8;
+        color: #111;
+      }
+      header {
+        background: #0f172a;
+        color: #fff;
+        padding: 24px;
+        text-align: center;
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .product-card {
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+        display: flex;
+        flex-direction: column;
+      }
+      .product-card img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+      }
+      .product-body {
+        padding: 18px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-title {
+        margin: 0 0 10px;
+        font-size: 1.15rem;
+      }
+      .product-description {
+        margin: 0 0 16px;
+        color: #475569;
+        flex: 1;
+      }
+      .product-price {
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      button {
+        border: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: #fff;
+        padding: 12px 16px;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+      }
+      button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+      .cart-panel {
+        background: #fff;
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.08);
+        margin-top: 24px;
+      }
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .cart-items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 14px 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+      .message-box {
+        margin-top: 20px;
+        padding: 18px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+      }
+      .modal-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.6);
+      }
+      .modal-content {
+        position: relative;
+        width: min(95%, 520px);
+        max-height: 90vh;
+        overflow: hidden;
+        border-radius: 24px;
+        background: #fff;
+        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        border: none;
+        background: #111;
+        color: #fff;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        cursor: pointer;
+        z-index: 2;
+      }
+      .modal-content img {
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+      }
+      .modal-body {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .modal-price {
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      #modalAddButton {
+        align-self: flex-start;
+        border: none;
+        border-radius: 10px;
+        background: #2563eb;
+        color: #fff;
+        padding: 12px 18px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Marketplace</h1>
+      <p>
+        Browse products, add them to your cart, and complete a quick purchase.
+      </p>
+    </header>
 
-  <main>
-    <section>
-      <h2>Available Products</h2>
-      <div id="productGrid" class="grid"></div>
-      <div id="loading">Loading products...</div>
-    </section>
+    <main>
+      <section>
+        <h2>Available Products</h2>
+        <div id="productGrid" class="grid"></div>
+        <div id="loading">Loading products...</div>
+      </section>
 
-    <section class="cart-panel">
-      <div class="cart-header">
-        <div>
-          <h2>Your Cart</h2>
-          <p id="cartSummary">No items yet.</p>
+      <section class="cart-panel">
+        <div class="cart-header">
+          <div>
+            <h2>Your Cart</h2>
+            <p id="cartSummary">No items yet.</p>
+          </div>
+          <button id="buyButton" disabled>Buy now</button>
         </div>
-        <button id="buyButton" disabled>Buy now</button>
+        <ul id="cartItems" class="cart-items"></ul>
+        <div
+          id="checkoutMessage"
+          class="message-box"
+          style="display: none"
+        ></div>
+      </section>
+    </main>
+
+    <div id="productModal" class="modal" style="display: none">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button id="modalClose" class="modal-close">×</button>
+        <img id="modalImage" src="" alt="Product image" />
+        <div class="modal-body">
+          <h3 id="modalTitle"></h3>
+          <p id="modalDescription"></p>
+          <div id="modalPrice" class="modal-price"></div>
+          <button id="modalAddButton">Add to cart</button>
+        </div>
       </div>
-      <ul id="cartItems" class="cart-items"></ul>
-      <div id="checkoutMessage" class="message-box" style="display:none;"></div>
-    </section>
-  </main>
+    </div>
 
-  <script>
-    const productGrid = document.getElementById('productGrid');
-    const loading = document.getElementById('loading');
-    const cartSummary = document.getElementById('cartSummary');
-    const cartItemsEl = document.getElementById('cartItems');
-    const buyButton = document.getElementById('buyButton');
-    const checkoutMessage = document.getElementById('checkoutMessage');
+    <div id="buyerModal" class="modal" style="display: none">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button id="buyerModalClose" class="modal-close">×</button>
+        <div class="modal-body">
+          <h3>Enter your details</h3>
+          <label
+            >First name<br /><input
+              id="buyerFirst"
+              type="text"
+              placeholder="First name"
+          /></label>
+          <label
+            >Last name<br /><input
+              id="buyerLast"
+              type="text"
+              placeholder="Last name"
+          /></label>
+          <label
+            >Email<br /><input
+              id="buyerEmail"
+              type="email"
+              placeholder="you@example.com"
+          /></label>
+          <div style="display: flex; gap: 8px; margin-top: 12px">
+            <button id="buyerSubmit">Confirm purchase</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    let products = [];
-    const cart = new Map();
+    <script>
+      const productGrid = document.getElementById("productGrid");
+      const loading = document.getElementById("loading");
+      const cartSummary = document.getElementById("cartSummary");
+      const cartItemsEl = document.getElementById("cartItems");
+      const buyButton = document.getElementById("buyButton");
+      const checkoutMessage = document.getElementById("checkoutMessage");
+      const productModal = document.getElementById("productModal");
+      const modalClose = document.getElementById("modalClose");
+      const modalImage = document.getElementById("modalImage");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDescription = document.getElementById("modalDescription");
+      const modalPrice = document.getElementById("modalPrice");
+      const modalAddButton = document.getElementById("modalAddButton");
 
-    async function fetchProducts() {
-      const res = await fetch('/api/products');
-      products = await res.json();
-      renderProducts();
-    }
+      let products = [];
+      const cart = new Map();
+      let modalProductId = null;
 
-    function renderProducts() {
-      loading.style.display = 'none';
-      productGrid.innerHTML = products.map(product => `
+      async function fetchProducts() {
+        const res = await fetch("/api/products");
+        products = await res.json();
+        renderProducts();
+      }
+
+      function renderProducts() {
+        loading.style.display = "none";
+        productGrid.innerHTML = products
+          .map(
+            (product) => `
         <article class="product-card">
           <img src="${product.imageUrl}" alt="${product.name}" loading="lazy" />
           <div class="product-body">
@@ -85,42 +306,65 @@
             </div>
           </div>
         </article>
-      `).join('');
-    }
-
-    function addToCart(productId) {
-      const product = products.find((item) => item.id === productId);
-      if (!product) return;
-      const current = cart.get(productId) || { product, quantity: 0 };
-      current.quantity += 1;
-      cart.set(productId, current);
-      renderCart();
-    }
-
-    function viewProduct(productId) {
-      const product = products.find((item) => item.id === productId);
-      if (!product) return;
-      alert(`${product.name}\n\n${product.description}\n\n$${product.price.toFixed(2)}`);
-    }
-
-    function removeFromCart(productId) {
-      cart.delete(productId);
-      renderCart();
-    }
-
-    function renderCart() {
-      const items = Array.from(cart.values());
-      if (!items.length) {
-        cartSummary.textContent = 'No items yet.';
-        cartItemsEl.innerHTML = '<li style="color:#64748b;">Add products to your cart to begin.</li>';
-        buyButton.disabled = true;
-        return;
+      `,
+          )
+          .join("");
       }
 
-      const total = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
-      cartSummary.textContent = `${items.length} item(s) · Total: $${total.toFixed(2)}`;
-      buyButton.disabled = false;
-      cartItemsEl.innerHTML = items.map(item => `
+      function addToCart(productId) {
+        const product = products.find((item) => item.id === productId);
+        if (!product) return;
+        const current = cart.get(productId) || { product, quantity: 0 };
+        current.quantity += 1;
+        cart.set(productId, current);
+        renderCart();
+      }
+
+      function showProductModal(product) {
+        modalProductId = product.id;
+        modalImage.src = product.imageUrl;
+        modalImage.alt = product.name;
+        modalTitle.textContent = product.name;
+        modalDescription.textContent = product.description;
+        modalPrice.textContent = `$${product.price.toFixed(2)}`;
+        productModal.style.display = "flex";
+      }
+
+      function viewProduct(productId) {
+        const product = products.find((item) => item.id === productId);
+        if (!product) return;
+        showProductModal(product);
+      }
+
+      function closeProductModal() {
+        modalProductId = null;
+        productModal.style.display = "none";
+      }
+
+      function removeFromCart(productId) {
+        cart.delete(productId);
+        renderCart();
+      }
+
+      function renderCart() {
+        const items = Array.from(cart.values());
+        if (!items.length) {
+          cartSummary.textContent = "No items yet.";
+          cartItemsEl.innerHTML =
+            '<li style="color:#64748b;">Add products to your cart to begin.</li>';
+          buyButton.disabled = true;
+          return;
+        }
+
+        const total = items.reduce(
+          (sum, item) => sum + item.product.price * item.quantity,
+          0,
+        );
+        cartSummary.textContent = `${items.length} item(s) · Total: $${total.toFixed(2)}`;
+        buyButton.disabled = false;
+        cartItemsEl.innerHTML = items
+          .map(
+            (item) => `
         <li class="cart-item">
           <div><strong>${item.product.name}</strong> x ${item.quantity}</div>
           <div>
@@ -128,43 +372,112 @@
             <button style="margin-left:12px;padding:6px 10px;background:#ef4444;" onclick="removeFromCart(${item.product.id})">Remove</button>
           </div>
         </li>
-      `).join('');
-    }
-
-    async function checkout() {
-      const items = Array.from(cart.values()).map((item) => ({ productId: item.product.id, quantity: item.quantity }));
-      const res = await fetch('/api/products/buy', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ items }),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        checkoutMessage.style.display = 'block';
-        checkoutMessage.textContent = `Purchase failed: ${data.message || 'Unknown error'}`;
-        checkoutMessage.style.background = '#fee2e2';
-        checkoutMessage.style.borderColor = '#fca5a5';
-        return;
+      `,
+          )
+          .join("");
       }
 
-      cart.clear();
-      renderCart();
-      checkoutMessage.style.display = 'block';
-      checkoutMessage.textContent = `Order confirmed! Total: $${data.total.toFixed(2)}. ${data.message}`;
-      checkoutMessage.style.background = '#ecfdf5';
-      checkoutMessage.style.borderColor = '#86efac';
-    }
+      async function checkout(buyer) {
+        const items = Array.from(cart.values()).map((item) => ({
+          productId: item.product.id,
+          quantity: item.quantity,
+        }));
+      const res = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ items, buyer }),
+        });
+        const data = await res.json();
 
-    window.addToCart = addToCart;
-    window.viewProduct = viewProduct;
-    window.removeFromCart = removeFromCart;
-    buyButton.addEventListener('click', checkout);
+        if (!res.ok) {
+          checkoutMessage.style.display = "block";
+          checkoutMessage.textContent = `Purchase failed: ${data.message || "Unknown error"}`;
+          checkoutMessage.style.background = "#fee2e2";
+          checkoutMessage.style.borderColor = "#fca5a5";
+          return;
+        }
 
-    fetchProducts().catch((error) => {
-      loading.textContent = 'Unable to load products.';
-      console.error(error);
-    });
-  </script>
-</body>
+        cart.clear();
+        renderCart();
+        checkoutMessage.style.display = "block";
+        checkoutMessage.textContent = `Order confirmed! Total: $${data.total.toFixed(2)}. ${data.message}`;
+        checkoutMessage.style.background = "#ecfdf5";
+        checkoutMessage.style.borderColor = "#86efac";
+      }
+
+      modalClose.addEventListener("click", closeProductModal);
+      productModal.addEventListener("click", (event) => {
+        if (
+          event.target === productModal ||
+          event.target.classList.contains("modal-backdrop")
+        ) {
+          closeProductModal();
+        }
+      });
+
+      modalAddButton.addEventListener("click", () => {
+        if (modalProductId !== null) {
+          addToCart(modalProductId);
+        }
+        closeProductModal();
+      });
+
+      // Buyer modal logic
+      const buyerModal = document.getElementById("buyerModal");
+      const buyerModalClose = document.getElementById("buyerModalClose");
+      const buyerFirst = document.getElementById("buyerFirst");
+      const buyerLast = document.getElementById("buyerLast");
+      const buyerEmail = document.getElementById("buyerEmail");
+      const buyerSubmit = document.getElementById("buyerSubmit");
+
+      function showBuyerModal() {
+        buyerFirst.value = "";
+        buyerLast.value = "";
+        buyerEmail.value = "";
+        buyerModal.style.display = "flex";
+      }
+
+      function closeBuyerModal() {
+        buyerModal.style.display = "none";
+      }
+
+      buyerModalClose.addEventListener("click", closeBuyerModal);
+      buyerModal.addEventListener("click", (event) => {
+        if (
+          event.target === buyerModal ||
+          event.target.classList.contains("modal-backdrop")
+        ) {
+          closeBuyerModal();
+        }
+      });
+
+      buyerSubmit.addEventListener("click", () => {
+        const first = buyerFirst.value.trim();
+        const last = buyerLast.value.trim();
+        const email = buyerEmail.value.trim();
+        if (
+          !first ||
+          !last ||
+          !email ||
+          !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)
+        ) {
+          alert("Please enter valid name and email");
+          return;
+        }
+
+        closeBuyerModal();
+        checkout({ firstName: first, lastName: last, email });
+      });
+
+      window.addToCart = addToCart;
+      window.viewProduct = viewProduct;
+      window.removeFromCart = removeFromCart;
+      buyButton.addEventListener("click", () => showBuyerModal());
+
+      fetchProducts().catch((error) => {
+        loading.textContent = "Unable to load products.";
+        console.error(error);
+      });
+    </script>
+  </body>
 </html>

@@ -14,24 +14,8 @@ export class MailerService {
   }
 
   private async buildTransporter(): Promise<Transporter> {
-    const smtpHost = process.env.SMTP_HOST;
-    const smtpPort = Number(process.env.SMTP_PORT || '587');
-    const smtpSecure = process.env.SMTP_SECURE === 'true';
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASSWORD;
-
-    if (smtpHost && smtpUser && smtpPass) {
-      this.logger.log('Using SMTP transport from environment configuration');
-      return nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpSecure,
-        auth: { user: smtpUser, pass: smtpPass },
-      });
-    }
-
-    this.logger.log('No SMTP credentials found, creating Ethereal test account');
     const account = await nodemailer.createTestAccount();
+
     const transporter = nodemailer.createTransport({
       host: account.smtp.host,
       port: account.smtp.port,
@@ -42,7 +26,7 @@ export class MailerService {
       },
     });
 
-    this.logger.log(`Ethereal account created: ${account.user}`);
+    this.logger.log(`Ethereal test account created: ${account.user}`);
     return transporter;
   }
 
@@ -57,7 +41,7 @@ export class MailerService {
 
     const previewUrl = nodemailer.getTestMessageUrl(info);
     if (previewUrl) {
-      this.logger.log(`Email preview URL: ${previewUrl}`);
+      this.logger.log(`Email sent! Preview URL: ${previewUrl}`);
     }
 
     return {
@@ -66,3 +50,4 @@ export class MailerService {
     };
   }
 }
+

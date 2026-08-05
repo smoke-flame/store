@@ -9,5 +9,4 @@ export interface IEmailMessage {
   email: string;
   text: string;
   subject: string;
-  send(email: IEmail): Promise<void>;
 }
